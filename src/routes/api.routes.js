@@ -4,12 +4,18 @@
 const express = require('express');
 const salasService = require('../services/salas.service');
 const reservasService = require('../services/reservas.service');
+const agendaService = require('../services/agenda.service');
 
 const router = express.Router();
 
 // GET /api/salas → lista de salas
 router.get('/salas', (req, res) => {
   res.json(salasService.listarSalas());
+});
+
+// GET /api/salas/:id/agenda?data=AAAA-MM-DD → reservas da sala no dia, por horário de início
+router.get('/salas/:id/agenda', (req, res) => {
+  res.json(agendaService.listarAgendaDaSala(req.params.id, req.query.data));
 });
 
 // GET /api/reservas → todas as reservas
