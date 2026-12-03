@@ -98,3 +98,4 @@ td.vazio { color: var(--suave); text-align: center; padding: 1.5rem; }
   overflow-wrap: anywhere;
 }
 .agenda-vazia, .agenda-vazia-inicial { margin: 0; color: var(--suave); }
+@media (max-width: 400px) { .linha { grid-template-columns: 1fr; } }
