@@ -1,10 +1,7 @@
 // reservas.service.js
 // Regras de negócio das reservas.
 //
-// ATENÇÃO (para a demo): este é o arquivo que a funcionalidade nova vai disputar.
-// - Uma parte do time vai adicionar a validação de conflito de horário (seção "Criação e validações").
-// - Outra parte vai adicionar a consulta de agenda do dia por sala (seção "Consultas").
-// Hoje o sistema NÃO impede duas reservas no mesmo horário — esse é o "bug" que o pedido resolve.
+// A criação bloqueia reserva em horário ocupado (ErroConflito, 409); a agenda do dia fica em agenda.service.js.
 
 const store = require('../store');
 const { ErroConflito, ErroValidacao } = require('../erros');
