@@ -4,6 +4,7 @@
 
 const elAgenda = document.getElementById('agenda-do-dia');
 const elSelectAgenda = document.querySelector('select[name="salaId"]');
+const MENSAGEM_ERRO_AGENDA = 'Não foi possível carregar a agenda. Tente novamente.';
 const elDataAgenda = document.querySelector('input[name="data"]');
 
 // Monta o HTML de uma lista de reservas do dia (ou do aviso de dia livre).
@@ -36,9 +37,14 @@ async function atualizarAgenda() {
   try {
     const reservas = await api(`/api/salas/${encodeURIComponent(salaId)}/agenda?data=${data}`);
     elAgenda.innerHTML = montarAgenda(reservas);
+    // Limpa só o erro da própria agenda; não apaga "Reserva criada!" nem erro de reserva.
+    if (elMensagem.textContent === MENSAGEM_ERRO_AGENDA) {
+      elMensagem.textContent = '';
+      elMensagem.className = '';
+    }
   } catch (erro) {
     elAgenda.innerHTML = '';
-    elMensagem.textContent = 'Não foi possível carregar a agenda. Tente novamente.';
+    elMensagem.textContent = MENSAGEM_ERRO_AGENDA;
     elMensagem.className = 'erro';
   }
 }
